@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Dr. Jorge Chehab Andrade - Cirugía Oncológica y Cirugía General. Cedarmed. Guayaquil, Ecuador." />
+  <title>Dr. Jorge Chehab Andrade | Cedarmed</title>
+
+  <style>
+    :root{
+      --ink:#0b1b2a;
+      --muted:#4a5a6a;
+      --line:#e6ecf2;
+      --bg:#ffffff;
+      --card:#ffffff;
+      --brand:#0a5ea8;
+      --brand2:#0b7ecf;
+      --accent:#0f766e;
+      --shadow: 0 18px 55px rgba(10,40,70,.10);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; color:var(--ink); background:var(--bg)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1120px;margin:0 auto;padding:0 18px}
+    .topbar{
+      background: linear-gradient(90deg, rgba(10,94,168,.08), rgba(15,118,110,.08));
+      border-bottom:1px solid var(--line);
+      font-size:13px;color:var(--muted)
+    }
+    .topbar .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 0}
+    .nav{
+      position:sticky;top:0;z-index:50;
+      background:rgba(255,255,255,.85);
+      backdrop-filter: blur(10px) saturate(160%);
+      border-bottom:1px solid var(--line);
+    }
+    .nav .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+    .brand{
+      display:flex;align-items:center;gap:12px;
+      font-weight:800;letter-spacing:.2px
+    }
+    .mark{
+      width:44px;height:44px;border-radius:14px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      color:white;display:grid;place-items:center;
+      box-shadow: 0 16px 40px rgba(10,94,168,.18);
+      font-weight:900
+    }
+    .brand small{display:block;font-weight:800;color:var(--accent);letter-spacing:.6px;text-transform:uppercase}
+    .menu{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .menu a{padding:10px 10px;border-radius:12px;color:var(--muted);font-weight:700;font-size:14px}
+    .menu a:hover{background:#f5f8fb;color:var(--ink)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 14px;border-radius:14px;border:1px solid var(--line);
+      background:#fff;color:var(--ink);font-weight:800;font-size:14px;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .btn:hover{transform: translateY(-1px); box-shadow: 0 10px 30px rgba(10,40,70,.10); background:#fbfdff}
+    .btn-primary{
+      border:0;color:white;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+    }
+    .btn-primary:hover{filter:brightness(1.02)}
+    .hero{
+      padding:56px 0 26px;
+      background:
+        radial-gradient(900px 420px at 10% 10%, rgba(10,94,168,.12), transparent 55%),
+        radial-gradient(900px 420px at 90% 0%, rgba(15,118,110,.10), transparent 55%);
+    }
+    .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
+    @media (max-width: 900px){.grid{grid-template-columns:1fr}}
+    h1{margin:0 0 10px;font-size:44px;line-height:1.06}
+    @media (max-width: 520px){h1{font-size:34px}}
+    .subtitle{font-size:16.5px;line-height:1.65;color:var(--muted);margin:0 0 18px}
+    .kicker{display:inline-flex;align-items:center;gap:10px;font-weight:900;color:var(--brand);
+      background:rgba(10,94,168,.08);border:1px solid rgba(10,94,168,.12);
+      padding:8px 10px;border-radius:999px;font-size:13px
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .pad{padding:18px}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+    .stat{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fbfdff}
+    .stat b{display:block}
+    .stat span{display:block;color:var(--muted);font-weight:700;font-size:13px;margin-top:4px}
+    .section{padding:34px 0}
+    .section h2{margin:0 0 10px;font-size:26px}
+    .section p{margin:0 0 16px;color:var(--muted);line-height:1.75}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    @media (max-width: 900px){.grid-3{grid-template-columns:1fr}}
+    .service{padding:18px}
+    .service h3{margin:10px 0 8px}
+    .service ul{margin:8px 0 0;padding-left:18px;color:var(--muted);line-height:1.75}
+    .tag{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 10px;border-radius:999px;
+      background:rgba(15,118,110,.10);border:1px solid rgba(15,118,110,.16);
+      color:var(--accent);font-weight:900;font-size:12px
+    }
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media (max-width: 900px){.split{grid-template-columns:1fr}}
+    .list{margin:0;padding-left:18px;color:var(--muted);line-height:1.9}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:20px}
+    .footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);margin-top:18px}
+    .small{font-size:13px}
+
+    .wa{
+      position:fixed;right:18px;bottom:18px;z-index:60;
+      width:56px;height:56px;border-radius:18px;
+      display:grid;place-items:center;background: linear-gradient(135deg, #25D366, #128C7E);
+      box-shadow: 0 18px 50px rgba(0,0,0,.18); border:1px solid rgba(255,255,255,.25)
+    }
+    .wa svg{width:26px;height:26px;fill:white}
+  </style>
+</head>
+
+<body>
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container">
+      <div class="row">
+        <div>Guayaquil, Ecuador • Atención previa cita</div>
+        <div>
+          <a href="tel:+593995500187">Cel: 0995500187</a> •
+          <a href="mailto:jorgechehab@hotmail.com">jorgechehab@hotmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <header class="nav">
+    <div class="container">
+      <div class="row">
+        <a class="brand" href="#inicio" aria-label="Inicio">
+          <div class="mark">JC</div>
+          <div>
+            <div style="font-size:14px;line-height:1.1">Dr. Jorge Chehab Andrade</div>
+            <small>Cedarmed</small>
+          </div>
+        </a>
+
+        <nav class="menu" aria-label="Menú">
+          <a href="#servicios">Servicios</a>
+          <a href="#ubicaciones">Ubicaciones</a>
+          <a href="#contacto">Contacto</a>
+          <a class="btn btn-primary" href="#contacto">Agendar</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="inicio" class="hero">
+    <div class="container">
+      <div class="grid">
+        <section>
+          <div class="kicker">Cirugía Oncológica • Cirugía General • Laparoscopía</div>
+          <h1>Atención quirúrgica con estándar hospitalario y trato humano.</h1>
+          <p class="subtitle">
+            Evaluación clara, decisiones basadas en evidencia y acompañamiento antes y después de la cirugía.
+          </p>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="https://wa.me/593994447025?text=Hola%20Dr.%20Chehab,%20quisiera%20agendar%20una%20consulta." target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn" href="#servicios">Ver servicios</a>
+            <a class="btn" href="tel:+593994447025">Llamar</a>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+            <span class="tag">Segundas opiniones</span>
+            <span class="tag">Plan terapéutico</span>
+            <span class="tag">Cirugía de cáncer</span>
+          </div>
+        </section>
+
+        <aside class="card pad">
+          <h2 style="margin:0 0 10px;font-size:18px">Contacto directo</h2>
+          <p style="margin:0;color:var(--muted);line-height:1.75">
+            Envíame tus exámenes/imágenes por WhatsApp para coordinar cita o segunda opinión.
+          </p>
+
+          <div class="stats">
+            <div class="stat"><b>Claridad</b><span>Explicación simple y completa</span></div>
+            <div class="stat"><b>Seguridad</b><span>Riesgos y beneficios transparentes</span></div>
+            <div class="stat"><b>Coordinación</b><span>Enfoque multidisciplinario</span></div>
+            <div class="stat"><b>Seguimiento</b><span>Pre y postoperatorio</span></div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <a class="btn btn-primary" href="https://wa.me/593994447025?text=Hola%20Dr.%20Chehab,%20quisiera%20agendar%20una%20consulta." target="_blank" rel="noopener">Agendar por WhatsApp</a>
+            <a class="btn" href="mailto:jorgechehab@hotmail.com">Enviar email</a>
+          </div>
+
+          <p class="small" style="margin:12px 0 0;color:var(--muted)">
+            Teléfonos: 042441103 / 043755206 • Cel: 0995500187
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Servicios -->
+  <section id="servicios" class="section">
+    <div class="container">
+      <h2>Servicios</h2>
+      <p>
+        Cirugía general y oncológica con evaluación integral, planificación y seguimiento.
+      </p>
+
+      <div class="grid-3">
+        <div class="card service">
+          <span class="tag">Oncología quirúrgica</span>
+          <h3>Cirugía oncológica</h3>
+          <ul>
+            <li>Evaluación, estadificación y plan quirúrgico</li>
+            <li>Coordinación con equipo multidisciplinario</li>
+            <li>Seguimiento postoperatorio</li>
+          </ul>
+        </div>
+
+        <div class="card service">
+          <span class="tag">Segunda opinión</span>
+          <h3>Revisión de casos</h3>
+          <ul>
+            <li>Revisión de imágenes, biopsias y reportes</li>
+            <li>Opciones de tratamiento y ruta recomendada</li>
+            <li>Explicación para paciente y familia</li>
+          </ul>
+        </div>
+
+        <div class="card service">
+          <span class="tag">General</span>
+          <h3>Cirugía general</h3>
+          <ul>
+            <li>Cirugía electiva y manejo de urgencias</li>
+            <li>Recuperación, control del dolor y complicaciones</li>
+            <li>Seguimiento clínico cercano</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ubicaciones -->
+  <section id="ubicaciones" class="section">
+    <div class="container">
+      <h2>Ubicaciones</h2>
+      <div class="split">
+        <div class="card pad">
+          <h3 style="margin:0 0 10px">Consulta Ceibos – Interhospital</h3>
+          <p style="margin:0;color:var(--muted);line-height:1.85">
+            Interhospital, Piso 3 • Consultorio #304<br/>
+            Av. del Bombero Km 6.5 vía a la Costa<br/>
+            Guayaquil – Ecuador
+          </p>
+        </div>
+
+        <div class="card pad">
+          <h3 style="margin:0 0 10px">Clínica Alcívar (según directorio)</h3>
+          <p style="margin:0;color:var(--muted);line-height:1.85">
+            Torre Médica 3 • Piso 6 • Consultorio 7<br/>
+            Chimborazo 3310 y Azuay<br/>
+            Guayaquil – Ecuador
+          </p>
+          <p class="small" style="margin:10px 0 0;color:var(--muted)">
+            (Si esto ya no aplica, lo retiro en 10 segundos.)
+          </p>
+        </div>
+      </div>
+
+      <div class="card cta" style="margin-top:14px">
+        <div>
+          <h3 style="margin:0">Agendamiento</h3>
+          <p style="margin:6px 0 0">WhatsApp directo: +593 99 444 7025</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="https://wa.me/593994447025?text=Hola%20Dr.%20Chehab,%20quisiera%20agendar%20una%20consulta." target="_blank" rel="noopener">Abrir WhatsApp</a>
+          <a class="btn" href="tel:+593994447025">Llamar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="section">
+    <div class="container">
+      <h2>Contacto</h2>
+      <p>Si deseas, aquí puedo agregar formulario real (que llegue a tu correo) o dejar solo WhatsApp.</p>
+
+      <div class="card pad">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="https://wa.me/593994447025?text=Hola%20Dr.%20Chehab,%20quisiera%20agendar%20una%20consulta." target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="mailto:jorgechehab@hotmail.com">jorgechehab@hotmail.com</a>
+          <a class="btn" href="tel:+593995500187">Cel: 0995500187</a>
+        </div>
+        <p class="small" style="margin:12px 0 0;color:var(--muted)">
+          Teléfonos: 042441103 / 043755206
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
+        <div>
+          <b>Dr. Jorge Chehab Andrade</b> • <span style="color:var(--accent);font-weight:900">Cedarmed</span><br/>
+          <span class="small">Guayaquil, Ecuador</span>
+        </div>
+        <div class="small">© <span id="year"></span> • Todos los derechos reservados</div>
+      </div>
+      <p class="small" style="margin:12px 0 0">
+        Aviso: Esta información es educativa y no reemplaza una consulta médica. En emergencias, acude a urgencias.
+      </p>
+    </div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/593994447025?text=Hola%20Dr.%20Chehab,%20quisiera%20agendar%20una%20consulta." target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M19.11 17.39c-.26-.13-1.53-.75-1.77-.84-.24-.09-.41-.13-.58.13-.17.26-.67.84-.82 1.01-.15.17-.3.2-.56.07-.26-.13-1.08-.4-2.06-1.28-.76-.68-1.27-1.52-1.42-1.78-.15-.26-.02-.4.11-.53.11-.11.26-.3.39-.45.13-.15.17-.26.26-.43.09-.17.04-.32-.02-.45-.06-.13-.58-1.4-.8-1.92-.21-.5-.43-.43-.58-.44h-.5c-.17 0-.45.06-.69.32-.24.26-.91.89-.91 2.17 0 1.28.93 2.52 1.06 2.69.13.17 1.83 2.79 4.43 3.92.62.27 1.11.43 1.49.55.62.2 1.19.17 1.64.1.5-.07 1.53-.62 1.74-1.22.21-.6.21-1.12.15-1.22-.06-.1-.24-.17-.5-.3zM16.02 3C9.39 3 4 8.25 4 14.73c0 2.27.67 4.38 1.83 6.17L4 29l8.41-1.76c1.68.9 3.61 1.41 5.61 1.41 6.63 0 12.02-5.25 12.02-11.73C30.04 8.25 22.65 3 16.02 3zm0 23.35c-1.83 0-3.54-.48-5.02-1.33l-.36-.2-4.99 1.05 1.08-4.76-.23-.34c-1.12-1.65-1.77-3.61-1.77-5.73 0-5.67 4.79-10.29 10.69-10.29 5.9 0 10.69 4.62 10.69 10.29 0 5.67-4.79 10.29-10.69 10.29z"/>
+    </svg>
+  </a>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
